@@ -188,8 +188,11 @@ app.patch("/api/users/:id/role", auth, (req, res) => {
     res.json({ success: true });
   });
 });
-
+app.get("/", (req, res) => {
+  res.redirect("/login.html");
+});
 // Server Start
 app.listen(PORT, () => {
   console.log(`QuickDesk running at http://localhost:${PORT}`);
 });
+
