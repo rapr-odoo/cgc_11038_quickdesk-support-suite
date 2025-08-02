@@ -1,0 +1,54 @@
+<!-- frontend/pages/create-ticket.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Ticket - QuickDesk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">QuickDesk</a>
+      <div class="d-flex">
+        <a href="dashboard-user.html" class="btn btn-outline-light me-2">Dashboard</a>
+        <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Form Container -->
+  <div class="container mt-5">
+    <h2 class="mb-4">Submit a New Ticket</h2>
+    <form id="ticketForm" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="subject" class="form-label">Subject</label>
+        <input type="text" class="form-control" id="subject" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" rows="5" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select class="form-select" id="category" required>
+          <option value="">Select category</option>
+          <!-- Categories will load dynamically -->
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="attachment" class="form-label">Attach File (optional)</label>
+        <input class="form-control" type="file" id="attachment">
+      </div>
+
+      <button type="submit" class="btn btn-success">Submit Ticket</button>
+    </form>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

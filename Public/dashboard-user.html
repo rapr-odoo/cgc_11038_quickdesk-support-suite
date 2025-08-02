@@ -1,0 +1,74 @@
+<!-- frontend/pages/dashboard-user.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Dashboard - QuickDesk</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">QuickDesk</a>
+      <div class="d-flex">
+        <a href="create-ticket.html" class="btn btn-success me-2">+ Create Ticket</a>
+        <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <div class="container py-4">
+    <h3 class="mb-4">My Tickets</h3>
+
+    <!-- Filters -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <label for="statusFilter" class="form-label">Status</label>
+        <select class="form-select" id="statusFilter">
+          <option value="">All Statuses</option>
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="categoryFilter" class="form-label">Category</label>
+        <select class="form-select" id="categoryFilter">
+          <option value="">All Categories</option>
+          <!-- Categories will be loaded dynamically -->
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="sortOption" class="form-label">Sort By</label>
+        <select class="form-select" id="sortOption">
+          <option value="recent">Recently Modified</option>
+          <option value="mostReplies">Most Replied</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" id="searchInput" placeholder="Search by subject...">
+      </div>
+    </div>
+
+    <!-- Ticket List -->
+    <div id="ticketList" class="row g-3">
+      <!-- Tickets will be rendered here via JS -->
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center" id="pagination">
+        <!-- Pagination buttons go here -->
+      </ul>
+    </nav>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
